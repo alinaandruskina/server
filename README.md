@@ -38,8 +38,13 @@ chmod +x server_static
 
 С указанием параметров
 ./vcalc_server --run -p 4444 -d my_base.conf -l my_log.txt
-
+==========================================================
 Функциональное тестирование
+
+Запуск run_functional_tests.sh
+make
+./run_functional_tests.sh
+=====================================
 Тест 1. Вывод справки без параметров
 ./vcalc_server
 
