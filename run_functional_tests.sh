@@ -19,7 +19,7 @@ log_result() {
         echo -e "${GREEN} ПРОЙДЕН${NC}: $2"
         ((PASS_COUNT++))
     else
-        echo -e "${RED}❌ ПРОВАЛЕН${NC}: $2"
+        echo -e "${RED} ПРОВАЛЕН${NC}: $2"
         ((FAIL_COUNT++))
     fi
 }
