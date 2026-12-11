@@ -15,10 +15,10 @@ NC='\033[0m'
 
 log_result() {
     if [ "$1" == "PASS" ]; then
-        echo -e "$ ПРОЙДЕН${NC}: $2"
+        echo -e " ПРОЙДЕН${NC}: $2"
         ((PASS_COUNT++))
     else
-        echo -e "$ ПРОВАЛЕН${NC}: $2"
+        echo -e " ПРОВАЛЕН${NC}: $2"
         ((FAIL_COUNT++))
     fi
 }
@@ -29,7 +29,6 @@ cleanup() {
     rm -f $LOG_FILE
 }
 
-
 echo "АВТОМАТИЧЕСКОЕ ФУНКЦИОНАЛЬНОЕ ТЕСТИРОВАНИЕ"
 echo "Дата: $(date)"
 
@@ -37,6 +36,7 @@ echo "Дата: $(date)"
 echo "user:P@ssW0rd" > $DB_FILE
 
 # ТЕСТ А1: Полный цикл (Happy Path) 
+echo ""
 echo " Тест А1: Успешная аутентификация и бинарный обмен"
 cleanup
 $SERVER_BIN --run -p $PORT -d $DB_FILE -l $LOG_FILE &
@@ -51,6 +51,7 @@ fi
 cleanup
 
 # ТЕСТ А2: Ошибка идентификации (неизвестный пользователь)
+echo ""
 echo " Тест А2: Отказ в выдаче SALT для неизвестного пользователя "
 cleanup
 $SERVER_BIN --run -p $PORT -d $DB_FILE -l $LOG_FILE &
@@ -66,6 +67,7 @@ fi
 cleanup
 
 #  ТЕСТ А3: Ошибка аутентификации (неверный пароль)
+echo ""
 echo " Тест А3: Отказ после проверки неверного HASH "
 cleanup
 echo "user:wrong_password" > wrong_db.conf
@@ -82,6 +84,7 @@ rm -f wrong_db.conf
 cleanup
 
 # ТЕСТ А4: Проверка формата SALT
+echo ""
 echo " Тест А4: Корректность генерации SALT16 "
 cleanup
 $SERVER_BIN --run -p $PORT -d $DB_FILE -l $LOG_FILE &
@@ -97,6 +100,7 @@ fi
 cleanup
 
 #  ТЕСТ А5: Устойчивость (10 подключений)
+echo ""
 echo " Тест А5: Устойчивость к множественным подключениям"
 cleanup
 $SERVER_BIN --run -p $PORT -d $DB_FILE -l $LOG_FILE &
@@ -120,11 +124,12 @@ fi
 cleanup
 
 # Итоги
+echo ""
 
 echo "ИТОГИ ТЕСТИРОВАНИЯ"
 
-echo -e "Пройдено: $PASS_COUNT${NC}"
-echo -e "Провалено: $FAIL_COUNT${NC}"
+echo -e "Пройдено: ${GREEN}$PASS_COUNT${NC}"
+echo -e "Провалено: ${RED}$FAIL_COUNT${NC}"
 echo "Всего тестов: $((PASS_COUNT + FAIL_COUNT))"
 
 if [ $FAIL_COUNT -eq 0 ]; then
