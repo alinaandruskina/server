@@ -8,10 +8,6 @@ PORT=33333
 PASS_COUNT=0
 FAIL_COUNT=0
 
-# Цвета для вывода
-GREEN='\033[0;32m'
-RED='\033[0;31m'
-NC='\033[0m'
 
 log_result() {
     if [ "$1" == "PASS" ]; then
